@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WaterfrontMatch — Minneapolis &amp; Hampton Roads</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 20 Q7 15 11 20 Q15 25 19 20 Q23 15 25 20" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <path d="M3 17 Q7 12 11 17 Q15 22 19 17 Q23 12 25 17" stroke="#7DD3FC" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.6"/>
+          <path d="M14 3 L14 11 M10 6 L14 3 L18 6" stroke="#F0F9FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="11" y="6" width="6" height="6" rx="1" fill="#1E40AF" stroke="#F0F9FF" stroke-width="1"/>
+        </svg>
+        <span class="logo-text">WaterfrontMatch</span>
+      </div>
+      <div class="header-meta">
+        <span id="listing-count" class="listing-count-badge">Loading...</span>
+        <span class="header-sub">Active listings · No HOA · City utilities</span>
+      </div>
+      <div class="header-areas">
+        <span class="area-chip minneapolis-chip">Minneapolis Metro</span>
+        <span class="area-chip hampton-chip">Hampton Roads</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-layout">
+    <!-- SIDEBAR FILTERS -->
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <h3 class="sidebar-heading">Area</h3>
+        <div class="filter-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="area-minneapolis" checked />
+            <span class="checkbox-custom"></span>
+            Minneapolis Metro
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="area-hampton" checked />
+            <span class="checkbox-custom"></span>
+            Hampton Roads
+          </label>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3 class="sidebar-heading">Price Range</h3>
+        <div class="range-inputs">
+          <div class="range-field">
+            <label>Min</label>
+            <select id="price-min">
+              <option value="0">Any</option>
+              <option value="300000">$300k</option>
+              <option value="400000">$400k</option>
+              <option value="500000">$500k</option>
+              <option value="600000">$600k</option>
+              <option value="750000">$750k</option>
+              <option value="1000000">$1M</option>
+              <option value="1500000">$1.5M</option>
+            </select>
+          </div>
+          <div class="range-field">
+            <label>Max</label>
+            <select id="price-max">
+              <option value="9999999">Any</option>
+              <option value="500000">$500k</option>
+              <option value="750000">$750k</option>
+              <option value="1000000">$1M</option>
+              <option value="1500000">$1.5M</option>
+              <option value="2000000">$2M</option>
+              <option value="3000000">$3M</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3 class="sidebar-heading">Minimum Score</h3>
+        <div class="slider-wrap">
+          <input type="range" id="min-score" min="0" max="90" step="5" value="0" />
+          <div class="slider-labels">
+            <span>0</span>
+            <span id="min-score-display">Any</span>
+            <span>90+</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3 class="sidebar-heading">Waterfront Type</h3>
+        <div class="filter-group">
+          <label class="checkbox-label">
+            <input type="checkbox" class="wf-type" value="bay" checked />
+            <span class="checkbox-custom"></span>
+            Bay / Sound / Ocean
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" class="wf-type" value="river" checked />
+            <span class="checkbox-custom"></span>
+            River
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" class="wf-type" value="lake" checked />
+            <span class="checkbox-custom"></span>
+            Lake
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" class="wf-type" value="inlet" checked />
+            <span class="checkbox-custom"></span>
+            Inlet / Harbor / Creek
+          </label>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3 class="sidebar-heading">Beds</h3>
+        <div class="filter-group pill-group">
+          <button class="pill active" data-beds="0">Any</button>
+          <button class="pill" data-beds="2">2+</button>
+          <button class="pill" data-beds="3">3+</button>
+          <button class="pill" data-beds="4">4+</button>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3 class="sidebar-heading">Sort By</h3>
+        <select id="sort-by" class="sort-select">
+          <option value="score-desc">Score: Highest First</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="dom-asc">Newest Listings</option>
+        </select>
+      </div>
+
+      <div class="sidebar-section scoring-legend">
+        <h3 class="sidebar-heading">Score Breakdown</h3>
+        <div class="legend-item">
+          <span class="legend-color" style="background:#0EA5E9"></span>
+          <div>
+            <strong>Airport Proximity</strong>
+            <span>Up to 25 pts</span>
+          </div>
+        </div>
+        <div class="legend-item">
+          <span class="legend-color" style="background:#F97316"></span>
+          <div>
+            <strong>Chinese Food</strong>
+            <span>Up to 25 pts</span>
+          </div>
+        </div>
+        <div class="legend-item">
+          <span class="legend-color" style="background:#A855F7"></span>
+          <div>
+            <strong>Asian Grocery</strong>
+            <span>Up to 25 pts</span>
+          </div>
+        </div>
+        <div class="legend-item">
+          <span class="legend-color" style="background:#10B981"></span>
+          <div>
+            <strong>Waterfront Quality</strong>
+            <span>Up to 25 pts</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <div class="listings-header">
+        <div class="listings-header-left">
+          <h2 id="results-heading">Loading listings...</h2>
+          <p class="results-sub" id="amenity-status">Fetching real-time amenity data from OpenStreetMap...</p>
+        </div>
+        <div class="view-toggle">
+          <button class="view-btn active" id="grid-view-btn" title="Grid view">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+              <rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/>
+              <rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/>
+            </svg>
+          </button>
+          <button class="view-btn" id="list-view-btn" title="List view">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+              <rect x="1" y="2" width="14" height="3" rx="1"/><rect x="1" y="7" width="14" height="3" rx="1"/>
+              <rect x="1" y="12" width="14" height="3" rx="1"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-spinner"></div>
+        <p>Scoring listings against real amenity data...</p>
+      </div>
+
+      <div id="listings-grid" class="listings-grid"></div>
+
+      <div id="no-results" class="no-results hidden">
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="28" stroke="#CBD5E1" stroke-width="3"/>
+          <path d="M20 40 Q28 30 36 40 Q44 50 52 40" stroke="#CBD5E1" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <path d="M24 26 L24 26" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>
+          <path d="M40 26 L40 26" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <h3>No listings match your filters</h3>
+        <p>Try adjusting your filters to see more results.</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- LISTING DETAIL MODAL -->
+  <div id="detail-modal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <button class="modal-close" id="modal-close">&times;</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>Data sourced from public MLS records and OpenStreetMap. Amenity distances calculated in real-time. All listings are pre-filtered: active, waterfront, no HOA, city sewer &amp; water, no builder ties.</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/scoring.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
