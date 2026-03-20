@@ -17,7 +17,6 @@ const state = {
     priceMax: 9999999,
     minScore: 0,
     wfTypes: new Set(['bay', 'river', 'lake', 'inlet']),
-    minBeds: 0,
     sort: 'score-desc'
   },
   viewMode: 'grid'
@@ -114,7 +113,6 @@ function applyFilters() {
     if (l.price < f.priceMin || l.price > f.priceMax) return false;
     if (l.scoring.total < f.minScore) return false;
     if (!f.wfTypes.has(l.waterfrontType)) return false;
-    if (l.beds < f.minBeds) return false;
     return true;
   });
 
@@ -195,20 +193,16 @@ function renderCard(l) {
 
       <div class="card-stats">
         <div class="stat-item">
-          <span class="stat-val">${l.beds}</span>
-          <span class="stat-lbl">Beds</span>
+          <span class="stat-val">${l.lotAcres}</span>
+          <span class="stat-lbl">Acres</span>
         </div>
         <div class="stat-item">
-          <span class="stat-val">${l.baths}</span>
-          <span class="stat-lbl">Baths</span>
+          <span class="stat-val">${l.frontage} ft</span>
+          <span class="stat-lbl">Frontage</span>
         </div>
         <div class="stat-item">
-          <span class="stat-val">${l.sqft.toLocaleString()}</span>
-          <span class="stat-lbl">Sqft</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-val">${l.yearBuilt}</span>
-          <span class="stat-lbl">Built</span>
+          <span class="stat-val">Vacant</span>
+          <span class="stat-lbl">Lot</span>
         </div>
       </div>
 
@@ -305,11 +299,10 @@ function openModal(l) {
       <div class="modal-city">${l.city}, ${l.state} ${l.zip} &nbsp;·&nbsp; MLS# ${l.mlsId}</div>
 
       <div class="modal-stats">
-        <div class="modal-stat stat-item"><span class="stat-val">${l.beds}</span><span class="stat-lbl">Beds</span></div>
-        <div class="modal-stat stat-item"><span class="stat-val">${l.baths}</span><span class="stat-lbl">Baths</span></div>
-        <div class="modal-stat stat-item"><span class="stat-val">${l.sqft.toLocaleString()}</span><span class="stat-lbl">Sq Ft</span></div>
-        <div class="modal-stat stat-item"><span class="stat-val">${l.yearBuilt}</span><span class="stat-lbl">Built</span></div>
-        <div class="modal-stat stat-item"><span class="stat-val">$${Math.round(l.price/l.sqft)}</span><span class="stat-lbl">$/sqft</span></div>
+        <div class="modal-stat stat-item"><span class="stat-val">${l.lotAcres}</span><span class="stat-lbl">Acres</span></div>
+        <div class="modal-stat stat-item"><span class="stat-val">${l.frontage} ft</span><span class="stat-lbl">Frontage</span></div>
+        <div class="modal-stat stat-item"><span class="stat-val">Vacant</span><span class="stat-lbl">Lot</span></div>
+        <div class="modal-stat stat-item"><span class="stat-val">$${Math.round(l.price/l.lotAcres).toLocaleString()}</span><span class="stat-lbl">$/acre</span></div>
       </div>
 
       <div class="score-breakdown">
@@ -455,16 +448,6 @@ function bindFilters() {
     cb.addEventListener('change', e => {
       const v = e.target.value;
       e.target.checked ? state.filters.wfTypes.add(v) : state.filters.wfTypes.delete(v);
-      applyFilters();
-    });
-  });
-
-  // Beds pills
-  document.querySelectorAll('.pill[data-beds]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.pill[data-beds]').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      state.filters.minBeds = parseInt(btn.dataset.beds, 10);
       applyFilters();
     });
   });
